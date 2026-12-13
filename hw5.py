@@ -95,17 +95,19 @@ def call_llm(llm: Any, system: str, user: str) -> str:
     before that, and a dropped call would be scored as a wrong answer. So the
     in-flight requests are capped here and a failed or empty reply is retried.
     """
-    error = "not attempted"
+    error = "no attempt"
     for pause in RETRY_PAUSES + (None,):
+        text = ""
         with _INFLIGHT:
             try:
                 reply = llm.invoke([("system", system), ("user", user)])
                 text = str(getattr(reply, "content", reply) or "")
+                if not text.strip():
+                    error = "empty reply"
             except Exception as exc:                # rate limit, timeout, ...
-                text, error = "", str(exc)[:110]
+                error = str(exc)[:110]
         if text.strip():
             return text
-        error = error if not text else "empty reply"
         if pause is None:
             break
         time.sleep(pause + random.random())

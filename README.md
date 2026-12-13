@@ -199,11 +199,12 @@ they are the soft spots of this instruction set.
 
 ### 4. One mistake the analyst still makes
 
-On `test.json` it makes **none** (100/100, and every answer is exact to four
-decimals — the largest deviation is under 1% of the 0.5% tolerance). The
-mistake it *was* still making one round earlier is the sign convention above,
-and it is worth naming because it is the mistake most likely to come back on an
-unseen desk:
+On `test.json` it makes **none** (100/100). The answers are not rounded, and the
+largest disagreement with the desk is 0.027% (T018: the analyst said -0.093925,
+the desk wrote -0.0939, which is the desk's own rounding) — twenty times inside
+the 0.5% tolerance. The mistake it *was* still making one round earlier is the
+sign convention above, and it is worth naming because it is the mistake most
+likely to come back on an unseen desk:
 
 > **T003.** "By how much did Interest income decrease from 2018 to 2019?"
 > The analyst answered **-89.0**; the desk answered **89.0**. The table had
