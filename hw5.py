@@ -320,8 +320,8 @@ def improve(llm: Any, llm_creative: Any, learn: list[dict], check: list[dict],
         wrong answers of different kinds, and ask for a full rewrite;
       * keep a rewrite only if check improves by KEEP_MARGIN (>= 1 question):
         hill climbing with a margin, so one lucky question is not enough;
-      * stop after max_rounds, or after two rounds in a row with nothing kept,
-        or when the call/time budget runs low.
+      * stop after max_rounds, or after three rounds in a row with nothing
+        kept, or when the call/time budget runs low.
     """
     history: list[dict] = []
     start = time.time()
@@ -342,7 +342,7 @@ def improve(llm: Any, llm_creative: Any, learn: list[dict], check: list[dict],
     stale = 0
     for round_no in range(1, max_rounds + 1):
         # a round needs: len(check) per candidate + len(learn) if kept + slack
-        if not affordable(len(check) + len(learn) + 20) or stale >= 2:
+        if not affordable(len(check) + len(learn) + 20) or stale >= 3:
             break
         if best_check >= 97.0:
             break

@@ -144,7 +144,7 @@ point (one question) higher on `check.json`** — a plain "better" is not enough
 because one question out of 100 is luck. A kept rewrite becomes the new best
 and is re-scored on `learn.json` so the next round sees the mistakes it still
 makes; a rejected one leaves the best untouched. The loop stops after 5 rounds,
-or after two rounds that keep nothing, or when check reaches 97%, or when the
+or after three rounds that keep nothing, or when check reaches 97%, or when the
 call/time budget (1,500 calls, 20 min) runs low. `answer()` makes **one call per
 question**: the analyst must return `{"formula": ..., "answer": ...}`, the
 formula built only from numbers in the table, and `calc()` evaluates it, so a

@@ -111,7 +111,7 @@ def draw_loop():
 
     # stop rule, under the loop
     box(ax, X, 0.095, W, 0.075,
-        "stop when: 5 rounds are done, or two rounds in a row\n"
+        "stop when: 5 rounds are done, or three rounds in a row\n"
         "keep nothing, or check >= 97%",
         edge="#9aa5b1", face=GREY, size=7.8)
     arrow(ax, (0.39, ys[5]), (0.39, 0.17), color="#9aa5b1", lw=1.0, ls="--")
