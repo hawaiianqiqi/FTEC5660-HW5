@@ -1,2 +1,4 @@
 langchain-core>=1.0,<2
 langchain-deepseek>=1.1,<2
+# only for make_figures.py, which redraws the report figures
+matplotlib>=3.7
