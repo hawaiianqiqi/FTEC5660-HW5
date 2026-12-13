@@ -226,5 +226,6 @@ why the loop reads the errors, and keeps a rewrite only after testing it.
 ---
 
 The figures are produced by `make_figures.py` from `history.csv` and
-`results.csv`. The reflection for Task 3 is in [REFLECTION.md](REFLECTION.md).
+`results.csv`. The reflection for Task 3 is in [REFLECTION.md](REFLECTION.md),
+also as [REFLECTION.pdf](REFLECTION.pdf) (`make_reflection_pdf.py` builds it).
 
